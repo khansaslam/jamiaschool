@@ -72,11 +72,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jamia Miftahul Qura'an Husainniya" },
-      { name: "description", content: "Premier Islamic girls educational institution in Hussainpur Kalan, UP." },
+      { title: "Jamia School Husainpur Kalan" },
+      { name: "description", content: "A modern, responsive Islamic educational institution website for Jamia Miftahul Qura'an Husainniya." },
       { property: "og:site_name", content: "Jamia Miftahul Qura'an Husainniya" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "Jamia School Husainpur Kalan" },
+      { name: "twitter:title", content: "Jamia School Husainpur Kalan" },
+      { property: "og:description", content: "A modern, responsive Islamic educational institution website for Jamia Miftahul Qura'an Husainniya." },
+      { name: "twitter:description", content: "A modern, responsive Islamic educational institution website for Jamia Miftahul Qura'an Husainniya." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1a11cd48-f1fb-4bce-a2ba-a78c09790c30/id-preview-40aaace6--658fd863-1769-4f72-a4ec-a53986cb8f8b.lovable.app-1779628956102.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1a11cd48-f1fb-4bce-a2ba-a78c09790c30/id-preview-40aaace6--658fd863-1769-4f72-a4ec-a53986cb8f8b.lovable.app-1779628956102.png" },
     ],
     links: [
       {
