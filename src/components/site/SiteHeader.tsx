@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
 
@@ -18,6 +18,8 @@ const nav = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const isHomePage = useRouterState({ select: (state) => state.location.pathname === "/" });
+  const institutionName = isHomePage ? "Madarsa Miftahul Qura'an" : "Jamia Miftahul Qura'an";
   return (
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/85 border-b border-border">
       <div className="bg-primary text-primary-foreground text-xs">
@@ -31,9 +33,9 @@ export function SiteHeader() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center gap-3 group">
-            <img src={logo} alt="Jamia Miftahul Qura'an Husainniya logo" className="h-14 w-14 object-contain transition-smooth group-hover:scale-105" />
+            <img src={logo} alt={`${institutionName} Husainniya logo`} className="h-14 w-14 object-contain transition-smooth group-hover:scale-105" />
             <div className="hidden sm:block">
-              <div className="font-display font-bold text-base md:text-lg leading-tight text-primary">Jamia Miftahul Qura'an</div>
+              <div className="font-display font-bold text-base md:text-lg leading-tight text-primary">{institutionName}</div>
               <div className="text-xs text-muted-foreground tracking-wide">HUSAINNIYA · EST. 2022</div>
             </div>
           </Link>
