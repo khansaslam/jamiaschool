@@ -65,7 +65,7 @@ function Home() {
               <Sparkles className="h-3 w-3 text-gold" /> Established 2022 · Award-Winning Institution
             </span>
             <h1 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-balance">
-              Nurturing Knowledge, <span className="text-gold">Faith</span> & Excellence
+              Hello - Nurturing Knowledge, <span className="text-gold">Faith</span> & Excellence
             </h1>
             <p className="mt-5 text-lg opacity-90 max-w-xl text-balance">
               Jamia Miftahul Qura'an Husainniya — a premier girls Islamic educational institution combining authentic deen with modern academics.
