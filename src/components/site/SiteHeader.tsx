@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { useAuth } from "@/components/site/AuthProvider";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -18,6 +19,7 @@ const nav = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { user, loading, signOut } = useAuth();
   const isHomePage = useRouterState({ select: (state) => state.location.pathname === "/" });
   const institutionName = isHomePage ? "Madarsa Miftahul Qura'an" : "Jamia Miftahul Qura'an";
   return (
@@ -25,9 +27,20 @@ export function SiteHeader() {
       <div className="bg-primary text-primary-foreground text-xs">
         <div className="container mx-auto px-4 py-1.5 flex justify-between items-center">
           <span className="hidden sm:block">Hussainpur Kalan, Uttar Pradesh 251309, India</span>
-          <a href="tel:9458625149" className="flex items-center gap-1.5 hover:text-gold transition-smooth">
-            <Phone className="h-3 w-3" /> 9458625149
-          </a>
+          <div className="ml-auto flex items-center gap-4">
+            <a href="tel:9458625149" className="flex items-center gap-1.5 hover:text-gold transition-smooth">
+              <Phone className="h-3 w-3" /> 9458625149
+            </a>
+            {!loading && (user ? (
+              <button type="button" onClick={() => void signOut()} className="font-semibold hover:text-gold transition-smooth">
+                Sign out
+              </button>
+            ) : (
+              <Link to="/auth" className="font-semibold hover:text-gold transition-smooth">
+                Sign in
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
       <div className="container mx-auto px-4">
